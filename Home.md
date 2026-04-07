@@ -8,7 +8,7 @@ The project goal is to extract data of the attacks detected by a [TPOT](https://
 
 There are public feeds provided by The Honeynet Project in this site: greedybear.honeynet.org. [Example](https://greedybear.honeynet.org/api/feeds/cowrie/all/recent.txt)
 
-To check all the available feeds, Please refer to our [usage guide](https://intelowlproject.github.io/docs/GreedyBear/Usage/)
+To check all the available feeds, Please refer to our [usage guide](./Usage)
 
 Please do not perform too many requests to extract feeds or you will be banned.
 

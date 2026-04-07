@@ -52,7 +52,7 @@ _Available from version >= 3.2.0_
 
 These predictions are based on historical interaction patterns and are updated once a day, shortly after midnight UTC. They are the foundation of the `likely_to_recur` and `most_expected_hits` prioritization mechanisms.
 
-Check the [API specification](https://intelowlproject.github.io/docs/GreedyBear/Api-docs/#docs.Submodules.GreedyBear.api.views.feeds.feeds_advanced) or the to get all the details about how to use the available APIs.
+Check the [API specification](./API-docs) or the to get all the details about how to use the available APIs.
 
 ## Advanced Feeds API
 _Available from version >= 1.4.0_
@@ -86,7 +86,7 @@ _Available from version >= 3.2.0_
 
 - `attacker_country`: The country associated with the attacking IP address.
 
-Check the [API specification](https://intelowlproject.github.io/docs/GreedyBear/Api-docs/) or the to get all the details about how to use the available APIs.
+Check the [API specification](./API-docs) or the to get all the details about how to use the available APIs.
 
 This "Advanced Feeds" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gain access to this API.
 
@@ -133,7 +133,7 @@ https://<greedybear_site>/api/feeds/asn/?<query_params>
 
 - Response (400): Bad Request - Missing or invalid query parameter.
 
-Check the [API specification](https://intelowlproject.github.io/docs/GreedyBear/Api-docs/) or the to get all the details about how to use the available APIs.
+Check the [API specification](./API-docs) or the to get all the details about how to use the available APIs.
 
 This "ASN Aggregated Feeds" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API.
 
