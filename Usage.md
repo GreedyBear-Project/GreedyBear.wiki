@@ -18,7 +18,7 @@ The available feed_type are:
 The available attack_type are:
 
 - `scanner`: IP addresses captured by the honeypots while performing attacks
-- `payload_request`: IP addresses and domains extracted from payloads that would have been executed after a speficic attack would have been successful. This will currently only return requests recorded by the Cowrie honeypot. 
+- `payload_request`: IP addresses and domains extracted from payloads that would have been executed after a specific attack would have been successful. This will currently only return requests recorded by the Cowrie honeypot. 
 - `all`: get all types at once
 
 The available prioritization mechanisms are:
@@ -52,7 +52,7 @@ _Available from version >= 3.2.0_
 
 These predictions are based on historical interaction patterns and are updated once a day, shortly after midnight UTC. They are the foundation of the `likely_to_recur` and `most_expected_hits` prioritization mechanisms.
 
-Check the [API specification](./API-docs) or the to get all the details about how to use the available APIs.
+Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
 
 ## Advanced Feeds API
 _Available from version >= 1.4.0_
@@ -86,9 +86,9 @@ _Available from version >= 3.2.0_
 
 - `attacker_country`: The country associated with the attacking IP address.
 
-Check the [API specification](./API-docs) or the to get all the details about how to use the available APIs.
+Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
 
-This "Advanced Feeds" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gain access to this API.
+This "Advanced Feeds" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API.
 
 ### Shareable Feeds API
 _Available from version >= 3.3.0_
@@ -133,7 +133,7 @@ https://<greedybear_site>/api/feeds/asn/?<query_params>
 
 - Response (400): Bad Request - Missing or invalid query parameter.
 
-Check the [API specification](./API-docs) or the to get all the details about how to use the available APIs.
+Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
 
 This "ASN Aggregated Feeds" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API.
 
@@ -146,7 +146,7 @@ GreedyBear provides an easy-to-query API to get the information available in GB 
 https://<greedybear_site>/api/enrichment?query=<observable>
 ```
 
-This "Enrichment" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gain access to this API.
+This "Enrichment" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API.
 
 If you would like to leverage this API without the need of writing even a line of code and together with a lot of other awesome tools, consider using [IntelOwl](https://github.com/intelowlproject/IntelOwl).
 
@@ -162,11 +162,11 @@ https://<greedybear_site>/api/cowrie_session?query=<observable>
 ```
 
 ### Authentication
-This API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gain access to this API on the [Honeynet instance](https://greedybear.honeynet.org/) of GreedyBear.
+This API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API on the [Honeynet instance](https://greedybear.honeynet.org/) of GreedyBear.
 
 ### Query Parameters
 - *query* (required): The search term, can be either an IP address or the SHA-256 hash of a command sequence. When generating a SHA-256 hash to query a multi-line command sequence, ensure you join all command lines with a newline character (`\n`) before calculating the hash. This matches our internal hashing method which uses Python's `"\n".join(sequence)` function.
-- *include_similar* (optional): When `true`, the result is expanded to include all sessions that executed command sequences belonging to the same cluster(s) as command sequences found in the initial query result. Requires CLUSTER_COWRIE_COMMAND_SEQUENCES enabled iin the `env_file`. 
+- *include_similar* (optional): When `true`, the result is expanded to include all sessions that executed command sequences belonging to the same cluster(s) as command sequences found in the initial query result. Requires CLUSTER_COWRIE_COMMAND_SEQUENCES enabled in the `env_file`. 
 - *include_credentials* (optional): When `true`, the response includes all credentials used across matching Cowrie sessions. Credentials are delivered in the `username | password` format.
 - *include_session_data* (optional): When `true`, the response includes detailed information about matching Cowrie sessions.
 
