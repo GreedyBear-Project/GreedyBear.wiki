@@ -1,5 +1,3 @@
-# Contribute
-
 ## Rules
 
 GreedyBear welcomes contributors from anywhere and from any kind of education or skill level. We strive to create a community of developers that is welcoming, friendly and right.
