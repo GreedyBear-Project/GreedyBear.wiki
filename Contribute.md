@@ -6,7 +6,7 @@ GreedyBear welcomes contributors from anywhere and from any kind of education or
 
 For this reason it is important to follow some easy rules based on a simple but important concept: **Respect**.
 
-- Before starting to work on an issue, you need to get the approval of one of the maintainers. Therefore please ask to be assigned to an issue. If you do not that but you still raise a PR for that issue, your PR can be rejected. This is a form of respect for both the maintainers and the other contributors who could have already started to work on the same problem.
+- Before starting to work on an issue, you need to get the approval of one of the maintainers. Therefore please ask to be assigned to an issue. If you do not do that but you still raise a PR for that issue, your PR can be rejected. This is a form of respect for both the maintainers and the other contributors who could have already started to work on the same problem.
 
 - When you ask to be assigned to an issue, it means that you are ready to work on it. When you get assigned, take the lock and then you disappear, you are not respecting the maintainers and the other contributors who could be able to work on that. So, after having been assigned, you have a week of time to deliver your first _draft_ PR. After that time has passed without any notice, you will be unassigned.
 
@@ -36,7 +36,7 @@ Keeping to a consistent code style throughout the project makes it easier to con
 
 To start with the development setup, make sure you go through all the steps in [Installation Guide](./Installation) and properly installed it.
 
-If you don't have a T-Pot, you can make GreedyBear spin up it's own local ElasticSearch instance.
+If you don't have a T-Pot, you can make GreedyBear spin up its own local ElasticSearch instance.
 (**Note**: This option would require enough RAM to run the additional containers. Suggested is >=16GB).
 
 ```bash
@@ -50,7 +50,7 @@ Please create a new branch based on the **develop** branch that contains the mos
 
 Install the python project manager [uv](https://docs.astral.sh/uv/).
 
-Then we strongly suggest to configure [pre-commit](https://github.com/pre-commit/pre-commit) to force linters on every commits you perform:
+Then we strongly suggest to configure [pre-commit](https://github.com/pre-commit/pre-commit) to force linters on every commit you perform:
 
 ```bash
 # from the project base directory
@@ -81,9 +81,10 @@ cd frontend/
 # Install
 npm i
 # Start
-DANGEROUSLY_DISABLE_HOST_CHECK=true npm start
-# See https://create-react-app.dev/docs/proxying-api-requests-in-development/#invalid-host-header-errors-after-configuring-proxy for why we use that flag in development mode
+npm start
 ```
+
+If you get "Invalid Host header" errors when proxying API requests, set `server.allowedHosts` in `vite.config.js`.
 
 Most of the time you would need to test the changes you made together with the backend. In that case, you would need to run the backend locally too:
 
@@ -94,7 +95,7 @@ docker compose up
 #### Certego-UI
 
 The GreedyBear Frontend is tightly linked to the [`certego-ui`](https://github.com/certego/certego-ui) library. Most of the React components are imported from there. Because of this, it may happen that, during development, you would need to work on that library too.
-To install the `certego-ui` library, please take a look to [npm link](https://docs.npmjs.com/cli/v8/commands/npm-link) and remember to start certego-ui without installing peer dependencies (to avoid conflicts with GreedyBear dependencies):
+To install the `certego-ui` library, please take a look at [npm link](https://docs.npmjs.com/cli/v8/commands/npm-link) and remember to start certego-ui without installing peer dependencies (to avoid conflicts with GreedyBear dependencies):
 
 ```bash
 git clone https://github.com/certego/certego-ui.git
@@ -115,7 +116,7 @@ cd frontend/
 npm link @certego/certego-ui
 ```
 
-This trick will allow you to see reflected every changes you make in the `certego-ui` directly in the running `frontend` application.
+This trick will allow you to see reflected every change you make in the `certego-ui` directly in the running `frontend` application.
 
 ##### Example application
 
@@ -152,7 +153,7 @@ You have to install `pre-commit` to have your code adjusted and fixed with the a
 uvx pre-commit install -c .github/.pre-commit-config.yaml
 ```
 
-Once done that, you won't have to think about linters anymore.
+Once that is done, you won't have to think about linters anymore.
 
 ##### Run all tests
 
@@ -163,7 +164,7 @@ docker exec greedybear_app python3 manage.py test
 #### Frontend
 
 All the frontend tests must be run from the folder `frontend`.
-The tests can contain log messages, you can suppress then with the environment variable `SUPPRESS_JEST_LOG=True`.
+The tests can contain log messages, you can suppress them with the environment variable `SUPPRESS_JEST_LOG=True`.
 
 ##### Run all tests
 
@@ -187,5 +188,5 @@ npm test -- -t '<describeString> <testString>'
 npm test -- -t "Login component User login"
 ```
 
-if you get any errors, fix them.
-Once you make sure that everything is working fine, please squash all of our commits into a single one and finally create a pull request.
+If you get any errors, fix them.
+Once you make sure that everything is working fine, please squash all of your commits into a single one and finally create a pull request.
