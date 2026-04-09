@@ -1,0 +1,1 @@
+This is the GreedyBear Wiki. [Wiki Home](https://github.com/GreedyBear-Project/GreedyBear/wiki/)
