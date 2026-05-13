@@ -174,8 +174,23 @@ npm test -- -t "Login component User login"
 
 ## Creating a pull request
 
-Please create pull requests only for the branch **develop**. That code will be pushed to master only on a new release.
+### Before opening the PR
 
-Also remember to pull the most recent changes available in the **develop** branch before submitting your PR. If your PR has merge conflicts caused by this behavior, it won't be accepted.
+- Your branch must be **based on `develop`**, and the PR must **target `develop`** — the `main` branch only receives code on release.
+- Merge the latest changes from `develop` into your branch first. PRs with merge conflicts will not be accepted.
+- Make sure backend and frontend tests pass (see [Backend → Tests](#tests) and [Frontend → Tests](#tests-1)).
+- If you skipped the [pre-commit](#development) setup, run [Ruff](#code-style) manually so the linter check passes in CI.
+- If your changes affect user-facing behavior documented in this wiki, prepare the wiki update and mention it in the PR description.
+- For GUI changes, attach a screenshot and add or update frontend tests.
 
-If you get any errors from the tests above, fix them. Once you make sure that everything is working fine, please squash all of your commits into a single one and finally create a pull request.
+### Opening the PR
+
+- Use the title format: `<feature name>. Closes #999`.
+- Fill in **every section** of the PR template — description, related issues, type-of-change, and the checklist. PRs that skip the template will be rejected (see [Rules](#rules)).
+- Write the description yourself; do not just paste raw LLM output. If you used an LLM to generate code, review and verify it before pushing.
+- We encourage opening the PR as a **draft** while you are still iterating, so we can track progress and review early. Mark it ready for review when you are done.
+
+### Review
+
+- When the work is ready, click "Ready for review" (if your PR is a draft), or otherwise request a review explicitly.
+- For each round of changes, address the feedback and click "Re-request review" next to the reviewer's avatar at the top right.
