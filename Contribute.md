@@ -163,6 +163,8 @@ docker exec greedybear_app python3 manage.py test
 
 All the frontend tests must be run from the folder `frontend`.
 
+Tests run with [Vitest](https://vitest.dev/). Note that `npm test` starts in watch mode by default; pass `-- run` (or invoke `npx vitest run`) for a single non-interactive run, e.g. in CI.
+
 ##### Run all tests
 
 ```
@@ -172,7 +174,7 @@ npm test
 ##### Run a specific component tests
 
 ```
-npm test -- -t <componentPath>
+npm test <componentPath>
 // example
 npm test tests/components/auth/Login.test.jsx
 ```
