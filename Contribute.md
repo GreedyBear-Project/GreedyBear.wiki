@@ -74,7 +74,9 @@ uvx ruff format .          # Format code
 
 ### Tests
 
-```commandline
+Just run: 
+
+```bash
 docker exec greedybear_app python3 manage.py test
 ```
 
@@ -98,7 +100,7 @@ If you get "Invalid Host header" errors when proxying API requests, set `server.
 
 Most of the time you would need to test the changes you made together with the backend. In that case, you would need to run the backend locally too:
 
-```commandline
+```bash
 docker compose up
 ```
 
@@ -152,23 +154,23 @@ Tests run with [Vitest](https://vitest.dev/). Note that `npm test` starts in wat
 
 #### Run all tests
 
-```
+```bash
 npm test
 ```
 
 #### Run a specific component tests
 
-```
+```bash
 npm test <componentPath>
-// example
+# example
 npm test tests/components/auth/Login.test.jsx
 ```
 
 #### Run a specific test
 
-```
+```bash
 npm test -- -t '<describeString> <testString>'
-// example
+# example
 npm test -- -t "Login component User login"
 ```
 
