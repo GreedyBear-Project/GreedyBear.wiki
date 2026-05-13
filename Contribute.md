@@ -186,7 +186,7 @@ npm test -- -t "Login component User login"
 ### Opening the PR
 
 - Use the title format: `<feature name>. Closes #999`.
-- Fill in **every section** of the PR template — description, related issues, type-of-change, and the checklist. PRs that skip the template will be rejected (see [Rules](#rules)).
+- Fill in **every section** of the PR template — description, related issues, type-of-change, and the checklist. PRs that skip the template will be rejected.
 - Write the description yourself; do not just paste raw LLM output. If you used an LLM to generate code, review and verify it before pushing.
 - We encourage opening the PR as a **draft** while you are still iterating, so we can track progress and review early. Mark it ready for review when you are done.
 
