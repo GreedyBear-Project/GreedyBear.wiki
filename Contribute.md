@@ -162,7 +162,6 @@ docker exec greedybear_app python3 manage.py test
 #### Frontend
 
 All the frontend tests must be run from the folder `frontend`.
-The tests can contain log messages, you can suppress them with the environment variable `SUPPRESS_JEST_LOG=True`.
 
 ##### Run all tests
 
