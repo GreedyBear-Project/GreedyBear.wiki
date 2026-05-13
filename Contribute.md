@@ -72,6 +72,8 @@ Remember that whenever you make changes, you need to rebuild the docker image to
 
 ### Frontend
 
+The frontend is tested in CI against **Node.js 24** — we recommend using the same version locally to avoid surprises. 
+
 To start the frontend in "develop" mode, you can execute the startup npm script within the folder `frontend`:
 
 ```bash
