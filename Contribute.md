@@ -92,6 +92,7 @@ To start the frontend in "develop" mode, you can execute the startup npm script 
 cd frontend/
 # Install
 npm i
+# Install config dependencies for linter 
 npm run lint-config-install
 # Start
 npm start
