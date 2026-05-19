@@ -70,6 +70,8 @@ The available query parameters are:
 - `start_date` / `end_date`: Filter IOCs seen within a specific date range (format: `YYYY-MM-DD`). (_Available from version >= 3.3.0_)
 - `max_age`: Maximum number of days since last occurrence. (default: 3)
 - `min_days_seen`: Minimum number of days on which an IOC must have been seen. (default: 1)
+- `min_credential_count`: Filter IOCs which used at least this many distinct credentials. (default: 0) (_Available from version >= 3.5.0_)
+- `max_credential_count`: Filter IOCs which used at most this many distinct credentials. (default: infinite) (_Available from version >= 3.5.0_)
 - `include_reputation`: `;`-separated list of reputation values to include, e.g. `known attacker` or `known attacker;` to include IOCs without reputation. (default: include all)
 - `exclude_reputation`: `;`-separated list of reputation values to exclude, e.g. `mass scanner` or `mass scanner;bot, crawler`. (default: exclude none)
 - `feed_size`: Number of IOC items to return. (default: 5000)
