@@ -260,6 +260,36 @@ GET /api/cowrie_session?query=60.188.124.194&include_similar=true
 
 
 
+## Health API
+_Available from version >= 3.2.0_
+
+GreedyBear exposes a public, unauthenticated endpoint that can be used for liveness checks, external monitoring, and a quick at-a-glance view of the instance's data.
+
+### Example
+**Request:**
+```
+GET /api/health
+```
+
+**Response:**
+```json
+{
+  "system": {
+    "uptime_seconds": 29732,
+    "database": "up",
+    "qcluster": "up",
+    "elasticsearch": "up"
+  },
+  "overview": {
+    "iocs": {"total": 10486, "new_last_24h": 59},
+    "sessions": {"total": 626615, "last_24h": 1388},
+    "honeypots": {"total": 9, "active": 3},
+    "threat_lists": {"firehol": 26849, "mass_scanners": 16857, "tor_exit_nodes": 1869},
+    "jobs": {"scheduled": 15, "failed_last_24h": 0, "successful_last_24h": 219}
+  }
+}
+```
+
 ## User management
 
 ### Registration
