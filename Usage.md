@@ -50,7 +50,7 @@ _Available from version >= 3.2.0_
 
 These predictions are based on historical interaction patterns and are updated once a day, shortly after midnight UTC. They are the foundation of the `likely_to_recur` and `most_expected_hits` prioritization mechanisms.
 
-Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
+<!-- Check the [API specification](./API-docs) to get all the details about how to use the available APIs. --> 
 
 ## Authentication
 
