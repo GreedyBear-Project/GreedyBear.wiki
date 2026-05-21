@@ -52,6 +52,23 @@ These predictions are based on historical interaction patterns and are updated o
 
 Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
 
+## Authentication
+
+Some API endpoints require authentication. Pass your API token in the `Authorization` header:
+
+```
+Authorization: Token <your_token>
+```
+
+Example with curl:
+
+```
+curl -H "Authorization: Token <your_token>" \
+  "https://<greedybear_site>/api/feeds/advanced/?feed_type=all&attack_type=all&format_=txt"
+```
+
+To request a token on the [Honeynet instance](https://greedybear.honeynet.org/), reach out to [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet).
+
 ## Advanced Feeds API
 _Available from version >= 1.4.0_
 
@@ -79,12 +96,6 @@ The available query parameters are:
 - `verbose`: `true` to include IOC properties that contain a lot of data, e.g. the list of days it was seen. (default: `false`)
 - `paginate`: `true` to paginate results. This forces the json format. (default: `false`)
 - `format_`: see [Feeds API](#feeds) (default: `json`). From version >= 3.3.0, additionally supports `stix21` for STIX 2.1 Bundle exports.
-
-The response includes a new field:
-
-_Available from version >= 3.2.0_
-
-- `attacker_country`: The country associated with the attacking IP address.
 
 Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
 
