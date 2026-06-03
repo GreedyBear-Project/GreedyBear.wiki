@@ -32,6 +32,15 @@ Please create a new branch based on the **develop** branch that contains the mos
 
 `git checkout -b myfeature develop`
 
+Build and start the containers.
+
+```bash
+# Build Docker image locally
+./gbctl build
+# Start the containers
+./gbctl up
+```
+
 In the `--dev` setup, the repository is mounted into the `app` container and Django runs via `manage.py runserver`, so Python changes hot-reload automatically — no rebuild needed. You only need to rebuild the docker image when you change dependencies (e.g. `requirements.txt`) or the `Dockerfile` itself.
 
 ## Backend
@@ -103,7 +112,7 @@ If you get "Invalid Host header" errors when proxying API requests, set `server.
 Most of the time you would need to test the changes you made together with the backend. In that case, you would need to run the backend locally too:
 
 ```bash
-docker compose up
+./gbctl up
 ```
 
 ### gb-ui
