@@ -30,7 +30,9 @@ If you don't have a T-Pot, you can make GreedyBear spin up its own local Elastic
 
 Please create a new branch based on the **develop** branch that contains the most recent changes. This is mandatory.
 
-`git checkout -b myfeature develop`
+```bash
+git checkout -b myfeature develop
+```
 
 Build and start the containers.
 
