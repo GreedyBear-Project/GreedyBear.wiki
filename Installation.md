@@ -38,6 +38,7 @@ Initialize GreedyBear. This process checks system requirements, installs the req
 
 After the initialization has finished, your GreedyBear instance is already runnable. However you should consider checking and filling the `docker/env_file`, which contains all important configuration options for the GreedyBear instance. We recommend to populate at least the Email settings:
 
+- `DJANGO_SECRET`: secret for cryptographic signing (will be populated by `gbctl up` if not present)
 - `DEFAULT_FROM_EMAIL`: email address used for automated correspondence from the site manager (example: `noreply@mydomain.com`)
 - `DEFAULT_EMAIL`: email address used for correspondence with users (example: `info@mydomain.com`)
 - `EMAIL_HOST`: the host to use for sending email with SMTP
