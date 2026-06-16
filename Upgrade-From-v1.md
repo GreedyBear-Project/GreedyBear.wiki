@@ -23,7 +23,7 @@ If you follow this guide carefully, you should not lose any data in the process.
 13. Remove the intermediary container: `docker container rm greedybear_postgres`
 14. Return to the root folder: `cd ..`
 15. Update GreedyBear to the latest version following your standard update procedure
-16. Start GreedyBear: `docker compose up`
+16. Start GreedyBear: `./gbctl up`
 
 ## Verification & Cleanup
 - After completing the upgrade, verify that all containers are running: `docker compose ps`
