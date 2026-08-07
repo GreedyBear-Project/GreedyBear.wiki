@@ -29,7 +29,7 @@ cd GreedyBear/
 Initialize GreedyBear. This process checks system requirements, installs the required packages, checks out the appropriate git branch, and generates environment files:
 
 ```bash
-# Production environment with external T-Pot Elasticsearch
+# Production environment with HTTP and external T-Pot Elasticsearch
 ./gbctl init --elastic-endpoint http://tpot-host:64298
 ```
 
