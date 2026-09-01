@@ -172,9 +172,6 @@ You can query this API endpoint using the following URL:
 https://<greedybear_site>/api/cowrie_session?query=<observable>
 ```
 
-### Authentication
-This API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API on the [Honeynet instance](https://greedybear.honeynet.org/) of GreedyBear.
-
 ### Query Parameters
 - *query* (required): The search term, can be either an IP address or the SHA-256 hash of a command sequence. When generating a SHA-256 hash to query a multi-line command sequence, ensure you join all command lines with a newline character (`\n`) before calculating the hash. This matches our internal hashing method which uses Python's `"\n".join(sequence)` function.
 - *include_similar* (optional): When `true`, the result is expanded to include all sessions that executed command sequences belonging to the same cluster(s) as command sequences found in the initial query result. Requires CLUSTER_COWRIE_COMMAND_SEQUENCES enabled in the `env_file`. 
@@ -203,7 +200,8 @@ This API is protected through authentication. Please reach out [Matteo Lodi](htt
 
 ### Examples
 
-#### Example 1: Query an IP Address with Credentials
+**Example 1: Query an IP Address with Credentials**
+
 **Request:**
 ```
 GET /api/cowrie_session?query=60.188.124.194&include_credentials=true
@@ -228,7 +226,9 @@ GET /api/cowrie_session?query=60.188.124.194&include_credentials=true
   ]
 }
 ```
-#### Example 2: Query a Command Sequence Hash: 
+
+**Example 2: Query a Command Sequence Hash**
+
 **Request:**
 ```
 GET /api/cowrie_session?query=28ba533b0f3c4df63d6b4a5ead73860697bdf735bb353e4ca928474889eb8a15
@@ -246,7 +246,9 @@ GET /api/cowrie_session?query=28ba533b0f3c4df63d6b4a5ead73860697bdf735bb353e4ca9
   ]
 }
 ```
-#### Example 3: Query an IP Address with Similar Sessions: 
+
+**Example 3: Query an IP Address with Similar Sessions**
+
 **Request:**
 ```
 GET /api/cowrie_session?query=60.188.124.194&include_similar=true
@@ -269,6 +271,156 @@ GET /api/cowrie_session?query=60.188.124.194&include_similar=true
 }
 ```
 
+
+## Event Ingestion
+_Available from version >= 3.6.0_
+
+For authenticated users, GreedyBear provides high-performance, asynchronous endpoints to ingest  event data in batches and track their background processing lifecycle.
+
+To prevent payload parsing and database overhead from blocking HTTP responses, this API offloads execution to an asynchronous background task pipeline. The endpoint validates basic payload structures, bulk-stages the raw event data directly to the database to minimize I/O block time, and immediately hands off processing to Django-Q via an asynchronous task worker, returning a tracking ID to the client instantly.
+
+### Requirements
+
+All Event Ingestion endpoints are protected through authentication. Pass your API token in the `Authorization` header as described in [Authentication](#authentication).
+
+Each user must have a valid and active APISource linked to their account. APISource is provisioned by system administrators and cannot be created by users. If no APISource is linked, or if the APISource is inactive, the request will be rejected with a 403 Forbidden response.
+
+To utilize these endpoints, each event in your payload must include a valid sensor_id. If you have not registered your sensor yet, you must first create or retrieve it using the [Sensor Creation API](#sensor-creation-api) to obtain a valid ID.
+
+### APISource Setup
+
+APISource records are managed exclusively by system administrators via the Django Admin interface.
+
+To create an APISource:
+
+1. Log in to the Django Admin panel.
+2. Navigate to the APISource section.
+3. Click "Add APISource".
+4. Select the user account to associate with this APISource.
+5. Set a name for identification (e.g. "User A API Source").
+6. Ensure the APISource is marked as active.
+
+Once saved, the user will immediately be able to access API endpoints using their assigned APISource.
+
+### Sensor Creation API
+
+For authenticated users, GreedyBear provides an API to create or retrieve sensor records using an IP address as the primary identifier. This API is designed to be idempotent, meaning repeated requests with the same address will not create duplicate sensors.
+
+You can access this API endpoint using the following URL:
+```
+https://<greedybear_site>/api/sensor/
+```
+
+**Request Body**
+
+The following parameters are supported:
+
+- address (required) : IP address of the sensor
+- honeypot_type (optional) : free text, description of what kind of honeypot e.g. ssh
+- honeypot_software (optional) : free text, e.g. Cowrie
+- honeypot_description (optional) : free text, human readable description of the honeypot
+- sensor_label (optional) : free text, identifying name of the sensor
+- group_label (optional) : free text, name of a group of sensors that this sensor belongs to
+- country_code (optional) : 2 characters, ISO code of the country where the sensor is located, e.g. FR
+- asn (optional) : integer, AS number of the AS where the sensor is located, e.g. 12345
+
+**Responses**
+
+- Response (201): Created - returned when a new sensor is successfully created.
+- Response (200): OK - returned when the sensor already exists.
+- Response (400): Bad Request - invalid input data, such as a malformed IP address, an invalid country code, or an invalid ASN format.
+- Response (403): Forbidden - the user is not authenticated, or no APISource is linked to the user account.
+
+Example response when a new sensor is created:
+
+```json
+{
+  "id": 123,
+  "message": "Sensor created successfully"
+}
+```
+
+Example response when the sensor already exists:
+
+```json
+{
+  "id": 123,
+  "message": "Sensor already existed"
+}
+```
+
+### Event Creation API
+
+**Endpoint URL**
+
+```
+POST https://<greedybear_site>/api/events/add/
+
+```
+
+**Request Configuration**
+
+* **Content-Type:** `application/json`
+* **Batch Constraints:** Minimum **1** event, Maximum **10,000** events per payload.
+
+**Request Body Fields**
+
+The JSON payload must contain a root key `"events"` mapping to an array of event objects.
+
+Required fields, per event:
+
+| Parameter | Type | Validation / Constraints | Description |
+| --- | --- | --- | --- |
+| **`src_ip`** | String | Valid IP Address format | The source IP address that generated the event. |
+| **`event_type`** | String | Max length: 100 | The category of the event (e.g., `bruteforce`, `connection`). |
+| **`timestamp`** | String | ISO 8601 DateTime | When the event occurred. **Cannot be a future timestamp.** |
+| **`sensor_id`** | Integer | Min value: 0 | The ID of the sensor. Must be provisioned beforehand. |
+
+Optional fields, per event:
+
+| Parameter | Type | Default | Constraints / Description |
+| --- | --- | --- | --- |
+| **`session_id`** | String | `""` | Max length: 100. Unique honeypot session token. |
+| **`token_id`** | String | `""` | Max length: 100. Identifier for unique authentication tokens. |
+| **`protocol`** | String | `""` | Max length: 50. Network layer protocol (e.g., `tcp`, `udp`). |
+| **`service_name`** | String | `""` | Max length: 100. Application service target (e.g., `ssh`, `cowrie`). |
+| **`username`** | String | `""` | Max length: 255. Username used during authentication attempts. |
+| **`password`** | String | `""` | Max length: 255. Password used during authentication attempts. |
+| **`cve_id`** | String | `""` | Max length: 50. Target vulnerability exploit tracker. |
+| **`command`** | String | `""` | Free-text. The raw command or shell payload executed. |
+| **`src_port`** | Integer | `null` | Range: `1` to `65535`. Source port of the connection. |
+| **`dest_port`** | Integer | `null` | Range: `1` to `65535`. Destination port of the connection. |
+| **`related_url`** | String | `""` | Max length: 900. Valid URL downloaded/hit during attack. |
+| **`payload_hash`** | String | `""` | Max length: 64. Hash string (SHA-256) of dropped malware. |
+| **`data`** | Object | `{}` | Arbitrary nested JSON object for schema-less storage. |
+
+**Responses**
+
+- Response (202): Accepted - returned when the payload passes structural validation, raw entries are staged, and the extraction queue successfully registers the job.
+- Response (400): Bad Request - returned if structural payload validation fails, required event fields are missing, timestamps are in the future, or no valid events could be saved.
+- Response (403): Forbidden - returned if the user is unauthenticated, lacks an administrative `APISource` link, or if their `APISource` record has been locked due to excessive payload malformations.
+- Response (500): Internal Server Error - returned if unforeseen infrastructure anomalies interrupt staging database I/O operations or background task enqueuing.
+
+### Event Status API
+
+This endpoint allows clients to view the processing state of an ingested event batch using its unique task_id.
+
+**Endpoint URL**
+
+```
+GET https://<greedybear_site>/api/events/status/<task_id>/
+
+```
+
+**Parameters**
+
+* **`task_id`** (String): The unique string identifier (`UUID` format) received in the `202 Accepted` response from the [Event Creation API](#event-creation-api).
+
+**Responses**
+
+- Response (200): OK - returned when the tracking record exists for the authenticated user's account. Possible values for the `status` string property include `pending`, `processing`, `completed`, and `failed`.
+- Response (403): Forbidden - returned if the user is unauthenticated or the underlying `APISource` identity record is deactivated.
+- Response (404): Not Found - returned if the provided `task_id` does not match any asynchronous ingest lifecycle record tied to your specific `APISource`.
 
 
 ## Health API
