@@ -272,6 +272,120 @@ GET /api/cowrie_session?query=60.188.124.194&include_similar=true
 ```
 
 
+## Payloads API
+_Available from version >= 3.6.0_
+
+If you are running a [T-Pot payload server](https://github.com/GreedyBear-Project/tpot-payload-server) and set its URL in the environment file, GreedyBear stores the malware samples that T-Pot's honeypots capture. They are fetched from the T-Pot payload server by the payload extraction job, deduplicated by SHA-256 and kept in the quarantine directory. This API exposes their metadata and, for privileged users, the raw files.
+
+The API is read-only and is protected through authentication. Pass your API token in the `Authorization` header as described in [Authentication](#authentication).
+
+**Note**: The files served by the download endpoint are live malware samples. Only handle them in an isolated analysis environment.
+
+### List Payloads
+
+```
+GET https://<greedybear_site>/api/payloads
+```
+
+Returns paginated metadata for all captured payloads, most recent first. No raw file content and no file paths are returned.
+
+**Query Parameters**
+
+- `page` (optional): Page number to retrieve. (default: 1)
+- `page_size` (optional): Number of payloads per page, up to 100. (default: 10)
+- `paginate` (optional): `false` to return the full list without pagination. (default: `true`)
+
+**Responses**
+
+- Response (200): JSON object containing:
+
+  - `count` (int): Total number of payloads.
+  - `total_pages` (int): Number of available pages.
+  - `results` (list[object]): The payloads on this page, each containing:
+
+    - `id` (int): Unique identifier of the payload.
+    - `sha256` (str): SHA-256 hash of the payload.
+    - `md5` (str): MD5 hash of the payload.
+    - `sha1` (str): SHA-1 hash of the payload.
+    - `mime_type` (str): MIME type of the payload file.
+    - `size` (int): Size of the payload in bytes.
+    - `source_honeypots` (list[str]): Names of the honeypots that captured this payload.
+
+- Response (401): Unauthorized - authentication credentials were not provided or are invalid.
+
+**Example**
+
+**Request:**
+```
+GET /api/payloads?page_size=2
+```
+
+**Response:**
+```json
+{
+  "count": 1337,
+  "total_pages": 669,
+  "results": [
+    {
+      "id": 1337,
+      "sha256": "aa8fc4b5d7c2f4c3d3a6e2a2e0c1b7f1c9f0b1a2d3e4f5061728394a5b6c7d8e",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "mime_type": "application/x-executable",
+      "size": 71336,
+      "source_honeypots": ["Cowrie"]
+    },
+    {
+      "id": 1336,
+      "sha256": "0b1c2d3e4f5061728394a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "md5": "9e107d9d372bb6826bd81d3542a419d6",
+      "sha1": "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12",
+      "mime_type": "text/x-shellscript",
+      "size": 1024,
+      "source_honeypots": ["Cowrie", "Dionaea"]
+    }
+  ]
+}
+```
+
+### Retrieve a Payload
+
+```
+GET https://<greedybear_site>/api/payloads/<sha256>
+```
+
+Returns the metadata of a single payload, identified by its SHA-256 hash. The response object has the same fields as the entries of the `results` list above.
+
+**Responses**
+
+- Response (200): JSON object with the payload metadata.
+- Response (401): Unauthorized - authentication credentials were not provided or are invalid.
+- Response (404): Not Found - no payload with the given SHA-256 hash.
+
+### Download a Payload
+
+```
+GET https://<greedybear_site>/api/payloads/<sha256>/download
+```
+
+Streams the raw quarantined sample as an attachment (`Content-Type: application/octet-stream`, filename `<sha256>.vir`). Every download is logged with the requesting username and the payload hash.
+
+Unlike the metadata endpoints, this one is not available to all authenticated users: the requesting user must either be staff or belong to the `threat_researcher` group. That group is not created automatically. An admin has to add it in the Django Admin panel under *Groups* (the name must be exactly `threat_researcher`) and assign the users who should be allowed to download samples.
+
+**Responses**
+
+- Response (200): The raw binary file.
+- Response (401): Unauthorized - authentication credentials were not provided or are invalid.
+- Response (403): Forbidden - the user is neither staff nor a member of the `threat_researcher` group.
+- Response (404): Not Found - no payload with the given SHA-256 hash, or the file is no longer present in the quarantine directory.
+
+**Example**
+
+```
+curl -H "Authorization: Token <your_token>" \
+  -O -J "https://<greedybear_site>/api/payloads/<sha256>/download"
+```
+
 ## Event Ingestion
 _Available from version >= 3.6.0_
 

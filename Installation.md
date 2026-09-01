@@ -54,6 +54,15 @@ To receive messages about errors occurring at the instance, it is also recommend
 - `DEFAULT_SLACK_CHANNEL`: ID of the Slack channel you want to post the message to
 - `NTFY_URL`: URL of a ntfy topic to receive error alerts
 
+### T-Pot Payload Configuration
+If you are running a [T-Pot payload server](https://github.com/GreedyBear-Project/tpot-payload-server), GreedyBear can download the payloads its honeypots captured:
+
+- `TPOT_PAYLOAD_SERVER_URL`: URL of the payload server (example: `https://tpot.example.com:64299`). If not set, payload extraction is disabled.
+- `TPOT_PAYLOAD_SERVER_API_KEY`: optional API key for authenticating against the payload server.
+- `MAX_QUARANTINE_SIZE_GB`: maximum disk usage of the quarantine directory. Payload downloads are paused when this limit is reached. (default: `5`)
+
+The stored payloads are accessible through the [Payloads API](./Usage#payloads-api).
+
 ## Start the Application
 
 ```bash
