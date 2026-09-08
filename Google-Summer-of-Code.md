@@ -1,5 +1,3 @@
-# Google Summer of Code
-
 Under the umbrella of [The Honeynet Project](https://www.honeynet.org), GreedyBear has participated in the [Google Summer of Code](https://summerofcode.withgoogle.com/) 2026!
 
 The projects that were implemented during GSoC were very successful - they brought GreedyBear to the next level and hopefully opened career opportunities to the contributors.
