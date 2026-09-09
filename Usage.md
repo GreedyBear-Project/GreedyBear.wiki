@@ -310,6 +310,8 @@ Returns paginated metadata for all captured payloads, most recent first. No raw 
     - `mime_type` (str): MIME type of the payload file.
     - `size` (int): Size of the payload in bytes.
     - `source_honeypots` (list[str]): Names of the honeypots that captured this payload.
+    - `iocs` (list[str]): Attacker IPs (or other IOCs) linked to this payload.
+    - `cowrie_sessions` (list[str]): IDs of the Cowrie sessions that transferred this payload, as hex strings.
 
 - Response (401): Unauthorized - authentication credentials were not provided or are invalid.
 
