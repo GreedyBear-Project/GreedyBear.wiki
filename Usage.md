@@ -93,11 +93,11 @@ The available query parameters are:
 - `exclude_reputation`: `;`-separated list of reputation values to exclude, e.g. `mass scanner` or `mass scanner;bot, crawler`. (default: exclude none)
 - `feed_size`: Number of IOC items to return. (default: 5000)
 - `ordering`: Field to order results by, with optional `-` prefix for descending. (default: `-last_seen`)
-- `verbose`: `true` to include IOC properties that contain a lot of data, e.g. the list of days it was seen. (default: `false`)
+- `verbose`: `true` to include IOC properties that contain a lot of data, e.g. the list of days it was seen or the sorted list of SHA-256 hashes of the [payloads](#payloads-api) observed from the IOC. (default: `false`)
 - `paginate`: `true` to paginate results. This forces the json format. (default: `false`)
 - `format_`: see [Feeds API](#feeds) (default: `json`). From version >= 3.3.0, additionally supports `stix21` for STIX 2.1 Bundle exports.
 
-Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
+Check the API specification of your instance at `/api/schema/swagger-ui/` (Swagger UI) or `/api/schema/redoc/` (Redoc) to get all the details about how to use the available APIs. Both are also linked in the *Docs* menu of the GreedyBear GUI.
 
 This "Advanced Feeds" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API.
 
@@ -144,7 +144,7 @@ https://<greedybear_site>/api/feeds/asn/?<query_params>
 
 - Response (400): Bad Request - Missing or invalid query parameter.
 
-Check the [API specification](./API-docs) to get all the details about how to use the available APIs.
+Check the API specification of your instance at `/api/schema/swagger-ui/` (Swagger UI) or `/api/schema/redoc/` (Redoc) to get all the details about how to use the available APIs.
 
 This "ASN Aggregated Feeds" API is protected through authentication. Please reach out [Matteo Lodi](https://twitter.com/matte_lodi) or another member of [The Honeynet Project](https://twitter.com/ProjectHoneynet) if you are interested in gaining access to this API.
 
@@ -165,15 +165,19 @@ If you would like to leverage this API without the need of writing even a line o
 ## Cowrie Session API
 _Available from version >= 2.1.0_
 
-For authenticated users, GreedyBear offers an API to retrieve session data from the [Cowrie](https://github.com/cowrie/cowrie) honeypot including command sequences, credentials, and session details. Queries can be performed using either an IP address to find all sessions from that source, or a SHA-256 hash to find sessions containing a specific command sequence.
+For authenticated users, GreedyBear offers an API to retrieve session data from the [Cowrie](https://github.com/cowrie/cowrie) honeypot including command sequences, credentials, and session details. Queries can be performed using either an IP address to find all sessions from that source, or a SHA-256 hash to find sessions containing a specific command sequence. Alternatively, a single session can be looked up by its ID.
 
-You can query this API endpoint using the following URL:
+You can query this API endpoint using the following URLs:
 ```
 https://<greedybear_site>/api/cowrie_session?query=<observable>
+https://<greedybear_site>/api/cowrie_session?id=<session_id>
 ```
 
 ### Query Parameters
-- *query* (required): The search term, can be either an IP address or the SHA-256 hash of a command sequence. When generating a SHA-256 hash to query a multi-line command sequence, ensure you join all command lines with a newline character (`\n`) before calculating the hash. This matches our internal hashing method which uses Python's `"\n".join(sequence)` function.
+Exactly one of `query` or `id` must be provided.
+
+- *query*: The search term, can be either an IP address or the SHA-256 hash of a command sequence. When generating a SHA-256 hash to query a multi-line command sequence, ensure you join all command lines with a newline character (`\n`) before calculating the hash. This matches our internal hashing method which uses Python's `"\n".join(sequence)` function.
+- *id*: The hex ID of a single Cowrie session, in the same format as the `cowrie_sessions` field of the [Payloads API](#payloads-api). (_Available from version >= 3.6.3_)
 - *include_similar* (optional): When `true`, the result is expanded to include all sessions that executed command sequences belonging to the same cluster(s) as command sequences found in the initial query result. Requires CLUSTER_COWRIE_COMMAND_SEQUENCES enabled in the `env_file`. 
 - *include_credentials* (optional): When `true`, the response includes all credentials used across matching Cowrie sessions. Credentials are delivered in the `username | password` format.
 - *include_session_data* (optional): When `true`, the response includes detailed information about matching Cowrie sessions.
@@ -181,7 +185,8 @@ https://<greedybear_site>/api/cowrie_session?query=<observable>
 ### Responses
 - Response (200): JSON object containing:
 
-  - query (str): The original query parameter
+  - query (str): The original query parameter, if searching by `query`
+  - id (str): The requested session ID, if searching by `id`
   - commands (list[str]): Unique command sequences (newline-delimited strings)
   - sources (list[str]): Unique source IP addresses
   - credentials (list[str], optional): Unique credentials if include_credentials=true
@@ -194,7 +199,7 @@ https://<greedybear_site>/api/cowrie_session?query=<observable>
     - credentials (list[str]): Credentials used in this session
     - commands (str): Command sequence executed (newline-delimited)
 
-- Response (400): Bad Request - Missing or invalid query parameter
+- Response (400): Bad Request - Missing or invalid `query`/`id` parameter, or both were given
 - Response (404): Not Found - No matching sessions found
 
 
@@ -287,7 +292,7 @@ The API is read-only and is protected through authentication. Pass your API toke
 GET https://<greedybear_site>/api/payloads
 ```
 
-Returns paginated metadata for all captured payloads, most recent first. No raw file content and no file paths are returned.
+Returns paginated metadata for all captured payloads, most recent first. No raw file content and no file paths are returned. The list can also contain payloads whose file has not been downloaded, e.g. because the quarantine size limit was reached.
 
 **Query Parameters**
 
@@ -335,7 +340,9 @@ GET /api/payloads?page_size=2
       "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
       "mime_type": "application/x-executable",
       "size": 71336,
-      "source_honeypots": ["Cowrie"]
+      "source_honeypots": ["Cowrie"],
+      "iocs": ["60.188.124.194"],
+      "cowrie_sessions": ["4a1f9c2e7b3d"]
     },
     {
       "id": 1336,
@@ -344,7 +351,9 @@ GET /api/payloads?page_size=2
       "sha1": "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12",
       "mime_type": "text/x-shellscript",
       "size": 1024,
-      "source_honeypots": ["Cowrie", "Dionaea"]
+      "source_honeypots": ["Cowrie", "Dionaea"],
+      "iocs": ["103.106.104.87", "183.204.86.10"],
+      "cowrie_sessions": []
     }
   ]
 }
@@ -379,7 +388,7 @@ Unlike the metadata endpoints, this one is not available to all authenticated us
 - Response (200): The raw binary file.
 - Response (401): Unauthorized - authentication credentials were not provided or are invalid.
 - Response (403): Forbidden - the user is neither staff nor a member of the `threat_researcher` group.
-- Response (404): Not Found - no payload with the given SHA-256 hash, or the file is no longer present in the quarantine directory.
+- Response (404): Not Found - no payload with the given SHA-256 hash, the file has not been downloaded, or it is no longer present in the quarantine directory.
 
 **Example**
 
@@ -402,6 +411,8 @@ All Event Ingestion endpoints are protected through authentication. Pass your AP
 Each user must have a valid and active APISource linked to their account. APISource is provisioned by system administrators and cannot be created by users. If no APISource is linked, or if the APISource is inactive, the request will be rejected with a 403 Forbidden response.
 
 To utilize these endpoints, each event in your payload must include a valid sensor_id. If you have not registered your sensor yet, you must first create or retrieve it using the [Sensor Creation API](#sensor-creation-api) to obtain a valid ID.
+
+The IOCs extracted from ingested events are linked to a honeypot named after the `honeypot_software` of the reporting sensor, or to the generic `External` honeypot if the sensor has none. The honeypot is created when it is first seen. This makes the IOCs show up in the feeds, where the honeypot name can be used as `feed_type`.
 
 ### APISource Setup
 
@@ -433,7 +444,7 @@ The following parameters are supported:
 
 - address (required) : IP address of the sensor
 - honeypot_type (optional) : free text, description of what kind of honeypot e.g. ssh
-- honeypot_software (optional) : free text, e.g. Cowrie
+- honeypot_software (optional) : free text, max. 15 characters, e.g. Cowrie
 - honeypot_description (optional) : free text, human readable description of the honeypot
 - sensor_label (optional) : free text, identifying name of the sensor
 - group_label (optional) : free text, name of a group of sensors that this sensor belongs to

@@ -20,7 +20,8 @@ For this reason it is important to follow some easy rules based on a simple but 
 
 To start with the development setup, make sure you go through all the steps in [Installation Guide](./Installation) and properly installed it.
 
-If you don't have a T-Pot, you can make GreedyBear spin up its own local ElasticSearch instance.
+GreedyBear also runs without Elasticsearch, e.g. with `./gbctl init --dev`. In that case, T-Pot extraction and honeypot monitoring are disabled.
+If you don't have a T-Pot but want to work on those features, you can make GreedyBear spin up its own local ElasticSearch instance.
 (**Note**: This option would require enough RAM to run the additional containers. Suggested is >=16GB).
 
 ```bash
@@ -117,47 +118,9 @@ Most of the time you would need to test the changes you made together with the b
 ./gbctl up
 ```
 
-### gb-ui
+### Shared UI components
 
-The GreedyBear Frontend is tightly linked to [`gb-ui`](https://github.com/GreedyBear-Project/gb-ui) — our fork of [`certego-ui`](https://github.com/certego/certego-ui). Most of the React components are imported from there. The dependency is installed **directly from GitHub at a pinned git tag** (see `@greedybear/gb-ui` in `frontend/package.json`); it is not published to npm.
-
-Because of this, it may happen that, during development, you would need to work on that library too. To install `gb-ui` for local development, please take a look at [npm link](https://docs.npmjs.com/cli/v8/commands/npm-link) and remember to start it without installing peer dependencies (to avoid conflicts with GreedyBear dependencies):
-
-```bash
-git clone https://github.com/GreedyBear-Project/gb-ui.git
-# change directory to the folder where you have cloned the library
-cd gb-ui/
-# install, without peer deps (to use packages of GreedyBear)
-npm i --legacy-peer-deps
-# create link to the project (this will globally install this package)
-sudo npm link
-# compile the library
-npm start
-```
-
-Then, open another command line tab, create a link in the `frontend` to `gb-ui` and re-install and re-start the frontend application (see previous section):
-
-```bash
-cd frontend/
-npm link @greedybear/gb-ui
-```
-
-This trick will allow you to see reflected every change you make in `gb-ui` directly in the running `frontend` application.
-
-#### Example application
-
-The `gb-ui` repo comes with an example project that showcases the components that you can re-use and import to other projects, like GreedyBear:
-
-```bash
-# To have the Example application working correctly, be sure to have installed `gb-ui` *without* the `--legacy-peer-deps` option and having it started in another command line
-cd gb-ui/
-npm i
-npm start
-# go to another tab
-cd gb-ui/example/
-npm i
-npm start
-```
+The shared React components (tables, buttons, loaders, navigation, etc.) live in `frontend/src/components/common/gb-ui/`. They were originally derived from [`certego-ui`](https://github.com/certego/certego-ui) and are now maintained directly in the GreedyBear repository, so you can change them like any other part of the frontend. Import them from `components/common/gb-ui` (see its `index.js`).
 
 ### Tests
 
@@ -186,6 +149,21 @@ npm test -- -t '<describeString> <testString>'
 # example
 npm test -- -t "Login component User login"
 ```
+
+#### Visual regression tests
+
+Some components (e.g. the data table) are also covered by screenshot-based visual tests written with [Playwright](https://playwright.dev/). They live in `tests/visual/` and are not run by `npm test`. Playwright starts its own dev server on port 3002 automatically.
+
+```bash
+# Install the browser once
+npx playwright install chromium
+# Run the visual tests
+npm run test:visual
+# Update the reference screenshots after an intended visual change
+npm run test:visual:update
+```
+
+If you update the screenshots, check the new images in `tests/visual/*-snapshots/` before committing them.
 
 ## Creating a pull request
 

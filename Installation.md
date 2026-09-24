@@ -3,7 +3,9 @@
 - Operating system: a current version of Ubuntu or Debian (recommended); Fedora Centos RHEL, Alma Linux, Rocky Linux and OpenSUSE _should_ also work
 - Software: sudo, git
 
-Note that GreedyBear _needs_ a running instance of Elasticsearch from a T-Pot to function. In `docker/env_file`, set the variable `ELASTIC_ENDPOINT` with the URL of your Elasticsearch T-Pot.
+To extract attack data from a T-Pot, GreedyBear needs access to its Elasticsearch instance. In `docker/env_file`, set the variable `ELASTIC_ENDPOINT` with the URL of your Elasticsearch T-Pot.
+
+_Available from version >= 3.6.3_: Elasticsearch is optional. If `ELASTIC_ENDPOINT` is not set, GreedyBear still starts, but the Elasticsearch-dependent features (T-Pot extraction and honeypot monitoring) are disabled. This is useful if you only ingest data through the [Event Ingestion API](./Usage#event-ingestion).
 
 In the T-Pot classic installation, Elasticsearch is not exposed externally. If you want your GreedyBear instance to connect to it, you must change this and expose it externally.
 
@@ -33,6 +35,8 @@ Initialize GreedyBear. This process checks system requirements, installs the req
 ./gbctl init --elastic-endpoint http://tpot-host:64298
 ```
 
+The `--elastic-endpoint` option can be omitted if you do not want to connect GreedyBear to a T-Pot.
+
 
 ### Configuration
 
@@ -59,7 +63,7 @@ If you are running a [T-Pot payload server](https://github.com/GreedyBear-Projec
 
 - `TPOT_PAYLOAD_SERVER_URL`: URL of the payload server (example: `https://tpot.example.com:64299`). If not set, payload extraction is disabled.
 - `TPOT_PAYLOAD_SERVER_API_KEY`: optional API key for authenticating against the payload server.
-- `MAX_QUARANTINE_SIZE_GB`: maximum disk usage of the quarantine directory. Payload downloads are paused when this limit is reached. (default: `5`)
+- `MAX_QUARANTINE_SIZE_GB`: maximum disk usage of the quarantine directory. Payload downloads are paused when this limit is reached. (default: `5`) The metadata of payloads that could not be downloaded is still stored and reaching the limit is logged as an error.
 
 The stored payloads are accessible through the [Payloads API](./Usage#payloads-api).
 
@@ -96,10 +100,10 @@ To shut down the application, run:
 ```
 
 ## Elasticsearch Compatibility
-GreedyBear leverages a [python client](https://elasticsearch-py.readthedocs.io/en/v9.3.0) for interacting with Elasticsearch which requires to be at the exact major version of the related T-Pot Elasticsearch instance.
+GreedyBear leverages a [python client](https://elasticsearch-py.readthedocs.io/en/v9.5.1) for interacting with Elasticsearch which requires to be at the exact major version of the related T-Pot Elasticsearch instance.
 This means that there could be problems if those versions do not match.
 
-The current version of the client installed is the 9.3.0 which allows running T-Pot version >= 24.04.1 without any problems (we regularly check T-Pot releases but we could miss one or two here).
+The current version of the client installed is the 9.5.1 which allows running T-Pot version >= 24.04.1 without any problems (we regularly check T-Pot releases but we could miss one or two here).
 
 
 ## Update and Re-build
