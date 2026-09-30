@@ -37,14 +37,14 @@ The available flags are:
 - `include_mass_scanners`: if set, IOCs that are known mass scanners will be included in the result
 - `include_tor_exit_nodes`: if set, IOCs that are known tor exit nodes will be included in the result
 
-The `json` result includes two predictive scores:
+The `json` result includes two predictive scores and a heuristic:
 
 - `recurrence_probability` (0.0-1.0): Indicates the likelihood that an IOC will reappear within the next 24 hours. Higher values suggest greater persistence of the threat.
 - `expected_interactions` (0+): Estimates the number of honeypot interactions anticipated from the IOC in the next 24 hours, indicating potential activity level.
 
 - `high_credential_reuse` (true/false): Indicates that the IP address was seen on at least 2 days, made at least 5 login attempts, and used credentials that at least 10 different IP addresses also tried. Higher reuse of the same credentials across many sources suggests shared wordlists or coordinated campaigns such as botnets.
 
-These predictions are based on historical interaction patterns and are updated once a day, shortly after midnight UTC. They are the foundation of the `likely_to_recur` and `most_expected_hits` prioritization mechanisms.
+The two scores are based on historical interaction patterns and are updated once a day, shortly after midnight UTC. They are the foundation of the `likely_to_recur` and `most_expected_hits` prioritization mechanisms.
 
 <!-- Check the [API specification](./API-docs) to get all the details about how to use the available APIs. --> 
 
