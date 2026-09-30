@@ -50,39 +50,30 @@ In the `--dev` setup, the repository is mounted into the `app` container and Dja
 
 ### Development
 
-Install the python project manager [uv](https://docs.astral.sh/uv/).
+Install the python project manager [uv](https://docs.astral.sh/uv/) and create your virtual environment by running `uv sync` in the project root. 
 
-Then we strongly suggest to configure [pre-commit](https://github.com/pre-commit/pre-commit) to force linters on every commit you perform:
+### Code style
+
+Keeping to a consistent code style throughout the project makes it easier to contribute and collaborate. We use [Ruff](https://docs.astral.sh/ruff/) as our all-in-one linter and formatter and ty for type checking.
+
+If you want to manually run Ruff and ty before committing, you can use:
+
+```bash
+uv run ty check .
+uv run ruff check .           # Check for linting issues
+uv run ruff check . --fix     # Auto-fix issues
+uv run ruff format .          # Format code
+```
+
+### Pre-commit
+We strongly suggest to configure [pre-commit](https://github.com/pre-commit/pre-commit) to force linters on every commit you perform:
 
 ```bash
 # from the project base directory
 uvx pre-commit install -c .github/.pre-commit-config.yaml
 ```
 
-Once configured, Ruff will automatically run on every commit (see [Code style](#code-style) below).
-
-### Code style
-
-Keeping to a consistent code style throughout the project makes it easier to contribute and collaborate. We use [Ruff](https://docs.astral.sh/ruff/) as our all-in-one linter and formatter, which provides:
-
-- **Code Formatting**: Replaces `black` with fast, compatible formatting
-- **Import Sorting**: Replaces `isort` with automatic import organization
-- **Linting**: Replaces `flake8` with 100+ rule sets including:
-  - pycodestyle (E/W) - PEP 8 style enforcement
-  - pep8-naming (N) - Naming convention checks
-  - pyupgrade (UP) - Modern Python syntax suggestions
-  - flake8-bugbear (B) - Common bug detection
-  - flake8-comprehensions (C4) - List/dict comprehension improvements
-  - flake8-django (DJ) - Django-specific best practices
-  - any many more...
-
-If you want to manually run Ruff before committing, you can use:
-
-```bash
-uvx ruff check .           # Check for linting issues
-uvx ruff check . --fix     # Auto-fix issues
-uvx ruff format .          # Format code
-```
+Once configured, Ruff and ty will automatically run on every commit (see [Code style](#code-style)).
 
 ### Tests
 
