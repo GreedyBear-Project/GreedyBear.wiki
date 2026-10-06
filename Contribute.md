@@ -50,7 +50,7 @@ In the `--dev` setup, the repository is mounted into the `app` container and Dja
 
 ### Development
 
-Install the python project manager [uv](https://docs.astral.sh/uv/) and create your virtual environment by running `uv sync` in the project root. 
+Install the python project manager [uv](https://docs.astral.sh/uv/) and create your virtual environment by running `uv sync --frozen` in the project root. 
 
 ### Code style
 
