@@ -17,6 +17,8 @@ To do that, change the main `docker-compose.yml` of the T-Pot in the `elasticsea
 
 Obviously, you should have already configured your T-Pot to avoid generic access to ports higher than 64000 (like stated in the [official doc](https://github.com/telekom-security/tpotce/tree/master?tab=readme-ov-file#system-placement))
 
+**Note:** GreedyBear assumes that the network between GreedyBear and T-Pot is trusted. Currently, neither connection is protected against an attacker intercepting the traffic.   
+
 
 ## Installation
 
