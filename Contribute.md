@@ -16,6 +16,9 @@ For this reason it is important to follow some easy rules based on a simple but 
 
 - Use AI tools appropriately. If we find that you abuse those tools and you just copy/paste without even checking what you are pushing in a PR, we will automatically reject your PR and your future PRs. This is a form of respect to the maintainers.
 
+## AI Policy
+Coming soon.
+
 ## Setup
 
 To start with the development setup, make sure you go through all the steps in [Installation Guide](./Installation) and properly installed it.
