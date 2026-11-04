@@ -16,6 +16,7 @@ If you are interested in being the next GSoC developer for GreedyBear, here are 
 - Take a look at past projects and get some inspiration for your own project ideas on the [Honeynet site](https://www.honeynet.org/gsoc/).
 - Check the list of [open and unassigned issues](https://github.com/GreedyBear-Project/GreedyBear/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee). If you want to work on one of them, kindly ask to get assigned in the issue's comment section.
 - Read through our [contribution guidelines](https://github.com/GreedyBear-Project/GreedyBear/wiki/Contribute) and make sure to follow them when making your first contribution.
+- Read through our [AI policy section](https://github.com/GreedyBear-Project/GreedyBear/wiki/Contribute#google-summer-of-code) and make sure to not use any LLM tools when contributing to this project. 
 
 ## GSoC Application process
 
