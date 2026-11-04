@@ -31,7 +31,7 @@ Contributors interested in participating in any future Google Summer of Code **m
 - LLM-powered code completion in your IDE, such as GitHub Copilot or JetBrains AI Assistant
 - tools that write or rewrite text for you
 
-Translation tools and grammar checkers are allowed for text you wrote _yourself_. If you're unsure whether a tool is allowed, ask us before you use it. Rule of thumb: apart from translation and grammar tools, if it's built on an LLM, don't use it. A violation of this rule will result in us not considering you for GSoC or even banning you from the project. This applies to contributions made after November 2nd 2026.
+Translation tools and grammar checkers are allowed for text you wrote _yourself_. If you're unsure whether a tool is allowed, ask us before you use it. Rule of thumb: apart from translation and grammar tools, if it's built on an LLM, don't use it. A violation of this rule will result in us not considering you for GSoC or even banning you from the project. This applies to contributions made after November 3rd 2026.
 
 
 ## Setup
