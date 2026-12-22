@@ -23,16 +23,6 @@ If you feel like using them anyway, please follow these guidelines:
 - **Review and understand your code before pushing it.** You should be able to explain every change in your PR. If we find that you blindly push code without a human review, we may stop reviewing your future PRs.
 - **Do not use an LLM when writing text.** Issue descriptions, PR descriptions, discussions and comments are meant to be read by a human, usually a maintainer. We do not want to talk to an LLM all the time. LLMs tend to produce long, overly detailed text that is tiresome to read. So please write this text yourself. Using a tool to translate or fix grammar in text you wrote yourself is fine.
 
-### Google Summer of Code
-
-Contributors interested in participating in any future Google Summer of Code **must not use any LLM-based tools** at all, whether for code, documentation, commit messages or GitHub communication. This includes, among others:
-- chatbots like ChatGPT, Claude or Gemini
-- coding agents like Claude Code, Codex or Cursor
-- LLM-powered code completion in your IDE, such as GitHub Copilot or JetBrains AI Assistant
-- tools that write or rewrite text for you
-
-Translation tools and grammar checkers are allowed for text you wrote _yourself_. If you're unsure whether a tool is allowed, ask us before you use it. Rule of thumb: apart from translation and grammar tools, if it's built on an LLM, don't use it. A violation of this rule will result in us not considering you for GSoC or even banning you from the project. This applies to contributions made after November 3rd 2026.
-
 
 ## Setup
 
